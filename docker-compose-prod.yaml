@@ -1,0 +1,14 @@
+version: '2.1'
+services:
+  map-customer-ui:
+    image: map-customer-ui
+    container_name: 'map-customer-ui'
+    environment:
+      VIRTUAL_HOST: 'map.liganma.com'
+      LETSENCRYPT_HOST: 'map.liganma.com'
+      VIRTUAL_PORT: 80
+    networks:
+      public :
+networks:
+  public:
+    external: true
