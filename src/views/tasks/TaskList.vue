@@ -28,6 +28,8 @@ const form = ref({
     types: "",
     keywords: "",
     status: "",
+    searchTypes:[],
+    searchAddress:[],
     pageNum: 1,
     pageSize: 10
 })
@@ -37,10 +39,6 @@ const allCat = ref<CascaderProps['options']>([])
 
 const allAddress = ref<CascaderProps['options']>([])
 
-
-const searchAddress = ref<string[]>([])
-
-const searchTypes = ref<string[]>([])
 
 const header = ref<TableColumnsType>([
     {
@@ -54,11 +52,17 @@ const header = ref<TableColumnsType>([
         key: 'typesName',
     },
     {
+        title: '目标区县',
+        dataIndex: 'districtName',
+        key: 'districtName',
+    },
+    {
 
         title: '目标城市',
         dataIndex: 'cityName',
         key: 'cityName',
     },
+    
     {
         title: '目标省份',
         dataIndex: 'provinceName',
@@ -93,14 +97,28 @@ const list = ref<any[]>([]);
 const total = ref(0)
 
 function search() {
-    const city = searchAddress.value.pop()
-    if(city){
-        form.value.city = city
+    let city = ""
+    if(form.value.searchAddress && form.value.searchAddress.length > 0){
+        if(form.value.searchAddress.length > 2){
+            city = form.value.searchAddress[1]
+        }else{
+            city = form.value.searchAddress[0]
+        }
     }
-    const types= searchTypes.value.pop()
-    if(types){
-        form.value.types = types
+    
+    form.value.city = city
+
+    let types = "" 
+
+    if(form.value.searchTypes && form.value.searchTypes.length > 0){
+        types= form.value.searchTypes[form.value.searchTypes.length -1]
     }
+    
+    form.value.types = types
+    
+
+    
+    
     
     if (loading.value) {
         return
@@ -156,6 +174,8 @@ const taskInfo = ref({
     keywords: "",
     types: "",
     typesName: "",
+    district:"",
+    districtName:"",
     city: "",
     cityName: "",
     province: "",
@@ -209,10 +229,10 @@ function add() {
         const currentId = addTaskTypes.value[i];
         currentNode = findTypeNode(currentNode.children, currentId);
         if (!currentNode) {
-            typeNodes.push(currentNode)
             message.error("类目错误")
             return;
         }
+        typeNodes.push(currentNode)
     }
     const types= typeNodes.map(t=>t.code).join("|")
     const typesName= typeNodes.map(t=>t.cat).join("|")
@@ -233,23 +253,33 @@ function add() {
     // 依次查找每一级的子节点
     for (let i = 1; i < addTaskAddress.value.length; i++) {
         const currentId = addTaskAddress.value[i];
-        currentAdNode = findAddressNode(currentNode.children, currentId);
+        currentAdNode = findAddressNode(currentAdNode.children, currentId);
         if (!currentAdNode) {
-            addressNodes.push(currentAdNode)
             message.error("地区错误")
             return;
         }
+        addressNodes.push(currentAdNode)
     }
 
     taskInfo.value.provinceName = addressNodes[0].name
     taskInfo.value.province = addressNodes[0].adcode
+
     
-    if(addTaskAddress.value.length > 1){
+
+    if(addTaskAddress.value.length > 2 ){
         taskInfo.value.cityName = addressNodes[1].name
         taskInfo.value.city = addressNodes[1].adcode
     }else{
         taskInfo.value.cityName = addressNodes[0].name
         taskInfo.value.city = addressNodes[0].adcode
+    }
+
+    if(addTaskAddress.value.length > 2 ){
+        taskInfo.value.districtName = addressNodes[2].name
+        taskInfo.value.district = addressNodes[2].adcode
+    }else{
+        taskInfo.value.districtName = addressNodes[1].name
+        taskInfo.value.district = addressNodes[1].adcode
     }
 
     onAdd.value = true
@@ -342,7 +372,7 @@ function goMap(record: any) {
 </script>
 
 <template>
-    <Form ref="formRef" @finish="search" :model="form" name="basic">
+    <Form ref="formRef" @submit="search" :model="form" name="basic">
         <Row :gutter="24">
             <Col :span="4">
             <FormItem label="关键字" name="keywords">
@@ -358,7 +388,7 @@ function goMap(record: any) {
             </Col>
             <Col :span="6">
             <FormItem label="所属类目" name="types">
-                <Cascader v-model:value="searchTypes"
+                <Cascader v-model:value="form.searchTypes"
                 :show-search="{ catFilter }"    
                 :field-names="{ label: 'cat', value: 'code', children: 'children' }" :options="allCat"
                     placeholder="请选择类目"></Cascader>
@@ -367,7 +397,7 @@ function goMap(record: any) {
 
             <Col :span="6">
             <FormItem label="目标地区" name="city">
-                <Cascader v-model:value="searchAddress"
+                <Cascader v-model:value="form.searchAddress"
                     :show-search="{ addressFilter }"
                     :field-names="{ label: 'name', value: 'adcode', children: 'children' }" :options="allAddress"
                     placeholder="请选择目标地区"></Cascader>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Layout, LayoutHeader,LayoutContent, LayoutFooter,  Avatar, message, Button ,Tooltip} from 'ant-design-vue'
-import { SettingOutlined } from '@ant-design/icons-vue';
+import { SettingOutlined,LogoutOutlined  } from '@ant-design/icons-vue';
 
 import type {AxiosStatic} from 'axios'
 import { ref ,h,inject, onMounted} from 'vue';
@@ -63,6 +63,15 @@ function goHome(){
     })
 }
 
+function logout(){
+    axios?.get("ak/logout").then(resp=>{
+        router.push({
+            path:"/login"
+        })
+    })
+}
+
+
 </script>
 
 <template>
@@ -83,6 +92,10 @@ function goHome(){
                     </div>
                     <Tooltip title="设置" v-if="showSettingBtn">
                         <Button shape="circle" :icon="h(SettingOutlined)" @click="goSettings" ></Button>
+                    </Tooltip>
+
+                    <Tooltip title="退出登录">
+                        <Button shape="circle" :icon="h(LogoutOutlined)" @click="logout" ></Button>
                     </Tooltip>
                 </div>
             </div>
@@ -171,7 +184,7 @@ function goHome(){
     min-height: 280px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    max-height: calc(100vh);
+    max-height: calc(100vh - 134px);
 
 }
 </style>

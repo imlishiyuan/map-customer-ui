@@ -36,14 +36,6 @@ const router = createRouter({
               },
               component:()=> import("@/views/tasks/TaskList.vue")
             },
-            {
-              path:"detail",
-              name:"taskDetail",
-              meta:{
-                title:"任务详情"
-              },
-              component:()=> import("@/views/tasks/TaskDetail.vue")
-            },
           ]
         },
 
