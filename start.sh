@@ -54,7 +54,7 @@ fi
 
 echo "编译打包完成，构建镜像"
 # 构建镜像
-docker build -t body-joy-admin-ui .
+docker build -t map-customer-ui .
 
 
 echo "构建镜像完成"
