@@ -1,7 +1,7 @@
 version: '2.1'
 services:
   map-customer-ui:
-    image: map-customer-ui
+    image: map-customer-ui:latest
     container_name: 'map-customer-ui'
     environment:
       VIRTUAL_HOST: 'map.liganma.com'
