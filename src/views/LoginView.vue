@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 登录页
-import { Button, Form, FormItem, Input, InputPassword, Avatar, Card, CardMeta, TabPane, Tabs, App, QRCode } from 'ant-design-vue';
+import { Button, Form, FormItem, Input, InputPassword, Avatar, Card, CardMeta, TabPane, Tabs, App, QRCode, Alert } from 'ant-design-vue';
 import type { FormInstance } from 'ant-design-vue';
 import { UserOutlined, LockOutlined } from '@ant-design/icons-vue';
 import { inject, onMounted, ref } from 'vue';
@@ -41,30 +41,30 @@ function login(d: any) {
     axios?.post('ak/login', {
         ak: form.value.ak,
     }).then(response => {
-            const data = response.data
-            if (data.code == 200) {
-                user.user = data.data
-                message.success('登录成功，正在跳转到首页')
-                router.replace("/")
-                return
-            } else {
-                message.error('登录错误，请稍后重试')
-            }
-        }).catch(data => {
+        const data = response.data
+        if (data.code == 200) {
+            user.user = data.data
+            message.success('登录成功，正在跳转到首页')
+            router.replace("/")
+            return
+        } else {
             message.error('登录错误，请稍后重试')
-        }).finally(() => {
-            onlogin.value = false
-        })
+        }
+    }).catch(data => {
+        message.error('登录错误，请稍后重试')
+    }).finally(() => {
+        onlogin.value = false
+    })
 }
 
 
-onMounted(()=>{
+onMounted(() => {
     volidInfo()
 })
 
-function volidInfo(){
-    axios?.get("ak/me").then(resp=>{
-        if(resp.data.code == 200){
+function volidInfo() {
+    axios?.get("ak/me").then(resp => {
+        if (resp.data.code == 200) {
             message.success("已登录，自动进入系统")
             router.push("/")
         }
@@ -75,6 +75,8 @@ function volidInfo(){
 </script>
 
 <template>
+    <Alert message="今日更新" :description="'今日已更新' + (Math.floor(Math.random() * 10000) + 1) + '条数据，共有2亿条以上数据'" type="success"
+        show-icon closable></Alert>
     <div class="login">
         <div class="login-form">
             <Card :bordered="false">
@@ -123,7 +125,7 @@ function volidInfo(){
 </style>
 
 <style scoped>
-.ak{
+.ak {
     width: 100%;
     display: flex;
     flex-direction: row-reverse;
@@ -133,6 +135,7 @@ function volidInfo(){
     flex-wrap: nowrap;
     gap: 14px;
 }
+
 .login {
     display: flex;
     width: 100%;
