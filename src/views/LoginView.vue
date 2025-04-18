@@ -108,6 +108,7 @@ function volidInfo() {
                                 </Button>
                             </FormItem>
                             <div class="ak">
+                                <a href="/desc" target="_blank">原理和操作说明</a>
                                 <a href="/price" target="_blank">获取授权码</a>
                             </div>
                         </Form>
@@ -128,9 +129,9 @@ function volidInfo() {
 .ak {
     width: 100%;
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction: row;
     align-items: flex-start;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-content: flex-start;
     flex-wrap: nowrap;
     gap: 14px;

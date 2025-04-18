@@ -1,13 +1,15 @@
 <script setup lang="ts">
 // 登录页
-import { Button, Card, App, Modal, Image,TypographyText } from 'ant-design-vue';
-import { inject, ref } from 'vue';
+import { Button, Card, App, Modal, Image,TypographyText, Tooltip } from 'ant-design-vue';
+import { h, inject, ref } from 'vue';
 import type { AxiosStatic } from 'axios'
-
+import { BackwardOutlined } from '@ant-design/icons-vue';
 import code from '@/assets/images/qrcode.png'
+import { useRouter } from 'vue-router';
 
 const axios: AxiosStatic | undefined = inject("axios")
 
+const router = useRouter()
 
 const { message } = App.useApp();
 
@@ -60,11 +62,20 @@ function goLogin(){
     window.open("/login")
 }
 
+function goBack(){
+    router.push({
+        path:"/login"
+    })
+}
 
 </script>
 
 <template>
     <div class="price">
+        <div class="header">
+            <Tooltip title="返回登录"><Button shape="circle" :icon="h(BackwardOutlined)" @click="goBack"></Button></Tooltip>
+        </div>
+
         <Card class="plan">
             <template #title>
                 <span class="header-title">临时授权</span>

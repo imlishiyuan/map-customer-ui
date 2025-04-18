@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import LoginView from '@/views/LoginView.vue'
 import PriceView from '@/views/PriceView.vue'
+import DescView from '@/views/DescView.vue'
 import MainView from '@/views/MianView.vue'
 
 
@@ -16,6 +17,11 @@ const router = createRouter({
       path: '/price',
       name: 'price',
       component: PriceView
+    },
+    {
+      path: '/desc',
+      name: 'desc',
+      component: DescView
     },
     {
       path: '/',
