@@ -202,6 +202,7 @@ function del(record: any) {
         if (resp.data.code == 200) {
             record.del = resp.data.data.del
             message.success("已删除")
+            search()
         } else {
             message.error(resp.data.msg)
         }
@@ -220,19 +221,19 @@ const ak = ref({
 })
 
 
-function getAk() {
+function getAk(type:string) {
 
-    if (ak.value.ak.length > 2) {
-        ak.value.open = true
-        return
-    }
+    // if (ak.value.ak.length > 2) {
+    //     ak.value.open = true
+    //     return
+    // }
 
     if (loading.value) {
         return
     }
     loading.value = true
 
-    axios?.get("ak/generateAccessKey").then(resp => {
+    axios?.get("ak/generateAccessKey/"+type).then(resp => {
         if (resp.data.code == 200) {
             ak.value = resp.data.data
             ak.value.open = true
@@ -241,6 +242,26 @@ function getAk() {
         }
     }).finally(() => {
         loading.value = false
+    })
+}
+
+
+function updateExpired(ak:any,type:string) {
+    if (onDel.value) {
+        return
+    }
+
+    onDel.value = true
+
+    axios?.get("ak/updateExpired?type="+type+"&id="+ak.id).then(resp => {
+        if (resp.data.code == 200) {
+            message.success("过期时间已经延长")
+            search()
+        } else {
+            message.error(resp.data.msg)
+        }
+    }).finally(() => {
+        onDel.value = false
     })
 }
 
@@ -356,8 +377,14 @@ function ok(){
                     <Button @click="back">返回上一页</Button>
                 </FormItem>
                 <FormItem>
-                    <Popconfirm title="确认生成吗？" ok-text="确认" cancel-text="取消" @confirm="getAk">
-                        <Button type="primary">生成新的长期授权码</Button>
+                    <Popconfirm title="确认生成吗？" ok-text="确认" cancel-text="取消" @confirm="getAk('m')">
+                        <Button type="primary">生成月度授权码</Button>
+                    </Popconfirm>
+                </FormItem>
+
+                <FormItem>
+                    <Popconfirm title="确认生成吗？" ok-text="确认" cancel-text="取消" @confirm="getAk('y')">
+                        <Button type="primary">生成年度授权码</Button>
                     </Popconfirm>
                 </FormItem>
 
@@ -384,8 +411,21 @@ function ok(){
 
             <template v-if="column.key === 'action'">
                 <Space>
+
+                    <Popconfirm title="确认延长一月吗？" ok-text="确认" cancel-text="取消" @confirm="updateExpired(record,'m')">
+                        <Button type="primary" v-show="!record.del" :loading="onDel">
+                            延长一月
+                        </Button>
+                    </Popconfirm>
+
+                    <Popconfirm title="确认延长一年吗？" ok-text="确认" cancel-text="取消" @confirm="updateExpired(record,'y')">
+                        <Button type="primary" v-show="!record.del" :loading="onDel">
+                            延长一年
+                        </Button>
+                    </Popconfirm>
+
                     <Popconfirm title="确认删除吗？" ok-text="确认" cancel-text="取消" @confirm="del(record)">
-                        <Button type="primary" v-show="!record.del">
+                        <Button type="primary" v-show="!record.del" :loading="onDel">
                             删除
                         </Button>
                     </Popconfirm>

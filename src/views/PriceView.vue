@@ -99,11 +99,32 @@ function goBack(){
         <Card class="plan">
 
             <template #title>
-                <span class="header-title">正式授权</span>
+                <span class="header-title">包月授权</span>
             </template>
 
             <ul>
-                <li>价格：2000元/年</li>
+                <li>价格：500元/月</li>
+                <li class="highlight">可以提交无限任务</li>
+                <li class="highlight">同时可以执行三个任务</li>
+                <li class="highlight">一年使用期限</li>
+                <li class="highlight">任务优先执行</li>
+            </ul>
+
+            <template #actions>
+                <Button type="primary" @click="showQrcode">
+                    获取授权
+                </Button>
+            </template>
+        </Card>
+
+        <Card class="plan">
+
+            <template #title>
+                <span class="header-title">年度授权</span>
+            </template>
+
+            <ul>
+                <li>价格：<TypographyText delete>6000元/年</TypographyText> <TypographyText type="danger">3500元/年</TypographyText> </li>
                 <li class="highlight">可以提交无限任务</li>
                 <li class="highlight">同时可以执行三个任务</li>
                 <li class="highlight">一年使用期限</li>
@@ -147,7 +168,7 @@ function goBack(){
 }
 
 .plan {
-    width: 360px;
+    width: 300px;
 }
 
 .highlight {

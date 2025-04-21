@@ -234,7 +234,8 @@ function add() {
         }
         typeNodes.push(currentNode)
     }
-    const types= typeNodes.map(t=>t.code).join("|")
+    // type只需要最后一级
+    const types= typeNodes[typeNodes.length - 1].code
     const typesName= typeNodes.map(t=>t.cat).join("|")
     taskInfo.value.types = types
     taskInfo.value.typesName = typesName
