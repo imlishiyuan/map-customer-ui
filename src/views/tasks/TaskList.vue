@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { Button, Form, App, FormItem, Input, SelectOption, Select, Row, Col, Modal, Table, Tag, Space, RangePicker, Avatar, Popconfirm, Descriptions, DescriptionsItem, Image, DatePicker, Upload, Cascader } from 'ant-design-vue';
+import { Button, Form, App, FormItem, Input, SelectOption, Select, Row, Col, Modal, Table, Tag, Space, RangePicker, Avatar, Popconfirm, Descriptions, DescriptionsItem, Image, DatePicker, Upload, Cascader, Switch } from 'ant-design-vue';
 import { CheckCircleOutlined, CloseCircleOutlined, LockOutlined, SyncOutlined } from '@ant-design/icons-vue';
 import { computed, inject, onMounted, reactive, ref } from 'vue';
 
@@ -171,6 +171,7 @@ onMounted(() => {
 })
 
 const taskInfo = ref({
+    needBigCat:false,
     keywords: "",
     types: "",
     typesName: "",
@@ -235,9 +236,15 @@ function add() {
         typeNodes.push(currentNode)
     }
     // type只需要最后一级
-    const types= typeNodes[typeNodes.length - 1].code
+    if(taskInfo.value.needBigCat){
+        const types = typeNodes.map(t=>t.code).join("|")
+        taskInfo.value.types = types
+    }else{
+        const types= typeNodes[typeNodes.length - 1].code
+        taskInfo.value.types = types        
+    }
     const typesName= typeNodes.map(t=>t.cat).join("|")
-    taskInfo.value.types = types
+    
     taskInfo.value.typesName = typesName
     
     const addressNodes = []
@@ -467,9 +474,13 @@ function goMap(record: any) {
 
             <FormItem label="类目" required>
                 <Cascader v-model:value="addTaskTypes"
-                :show-search="{ catFilter }"    
+                :show-search="{ catFilter }"
                 :field-names="{ label: 'cat', value: 'code', children: 'children' }" :options="allCat"
                     placeholder="请选择类目"></Cascader>
+            </FormItem>
+
+            <FormItem label="需要大类" required>
+                <Switch v-model:checked="taskInfo.needBigCat"></Switch>
             </FormItem>
 
             <FormItem label="目标城市" required>
