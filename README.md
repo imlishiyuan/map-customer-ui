@@ -29,4 +29,19 @@ sh start.sh --env=test
 
 将启动支持测试环境的容器。
 
+## 开发
+
+安装依赖
+
+```shell
+npm i 
+```
+
+启动
+
+```shell
+npm run dev 
+```
+
+
 
